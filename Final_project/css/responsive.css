@@ -1,0 +1,137 @@
+/*
+Name: Weebens Dorestant
+Date: December 4, 2026
+Description: Responsive web design stylesheet for the gaming computer store.
+*/
+
+
+/* For tablets and smaller laptop screens */
+@media (max-width: 900px) {
+    .header-inner {
+        flex-direction: column;
+    }
+
+    .hero-grid,
+    .guide-grid,
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero {
+        padding-block: 55px;
+    }
+
+    .hero-visual img {
+        height: 280px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+
+    .brand-name {
+        font-size: 1.15rem;
+    }
+
+    .brand-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .nav-list {
+        gap: 4px;
+    }
+
+    .nav-list a {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    .hero,
+    .section {
+        padding-block: 46px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 230px;
+        padding: 12px;
+    }
+
+    .hero-visual img {
+        height: 230px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card > img {
+        height: 225px;
+    }
+
+    .steps-panel {
+        padding: 22px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Respect visitors who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .button {
+        transition: none;
+    }
+}
+
+/* Responsive styles for the four additional pages */
+@media (max-width: 900px) {
+    .page-banner {
+        padding: 42px 0;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-banner {
+        padding: 32px 0;
+    }
+
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+
+    .comparison-table {
+        font-size: 0.9rem;
+    }
+
+    .contact-form .button {
+        width: 100%;
+    }
+}

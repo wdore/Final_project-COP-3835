@@ -1,0 +1,518 @@
+/*
+Name: Weebens Dorestant
+Date: December 4, 2026
+Description: Main stylesheet for the gaming computer store.
+*/
+
+
+/* Brand colors and the general page style aesthetic */
+:root {
+    --background: #080d16;
+    --surface: #111b2b;
+    --surface-alt: #162338;
+    --accent: #28b7e8;
+    --accent-light: #6ddaff;
+    --text: #f3f7ff;
+    --muted: #becbdc;
+    --border: #30435c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--accent-light);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent-light);
+    outline-offset: 4px;
+}
+
+.container {
+    width: min(1120px, 92%);
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 12px;
+    z-index: 10;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #06101b;
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+/* Site header and navigation */
+.site-header {
+    background: #0c1421;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 14px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 62px;
+    height: 62px;
+    padding: 4px;
+    background: #ffffff;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.brand-name span {
+    color: var(--accent-light);
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    display: inline-block;
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+    background: var(--surface-alt);
+    color: var(--accent-light);
+}
+
+/* Homepage hero */
+.hero {
+    padding-block: 76px;
+    background: linear-gradient(135deg, #0a1527, #080d16 70%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.eyebrow,
+.product-type {
+    margin: 0 0 12px;
+    color: var(--accent-light);
+    font-size: 0.83rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h1 {
+    margin-bottom: 22px;
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+h2 {
+    margin-bottom: 16px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+h3 {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+}
+
+.hero-description,
+.section-heading > p:last-child,
+.guide-section p,
+.video-section p {
+    color: var(--muted);
+}
+
+.hero-description {
+    max-width: 52ch;
+    margin-bottom: 28px;
+    font-size: 1.1rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 23px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.button-primary {
+    background: var(--accent);
+    color: #06101b;
+}
+
+.button-primary:hover {
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+}
+
+.button-secondary {
+    background: transparent;
+    color: var(--accent-light);
+}
+
+.button-secondary:hover {
+    background: var(--surface-alt);
+}
+
+.hero-visual {
+    display: grid;
+    place-items: center;
+    min-height: 340px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: radial-gradient(circle, #184369 0%, #101b2a 50%, #0c1421 100%);
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+}
+
+/* Featured laptop and desktop cards */
+.section {
+    padding-block: 72px;
+}
+
+.section-heading {
+    margin-bottom: 34px;
+    text-align: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.product-card > img {
+    width: 100%;
+    height: 215px;
+    padding: 16px;
+    background: #0c1421;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-type {
+    margin-bottom: 9px;
+    font-size: 0.75rem;
+}
+
+.product-info p:not(.product-type) {
+    color: var(--muted);
+}
+
+.product-info a {
+    font-weight: bold;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.product-info a:hover {
+    color: #ffffff;
+}
+
+/* Informational section and two lists */
+.guide-section {
+    background: #0d1726;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 56px;
+}
+
+.feature-list,
+.steps-list {
+    padding-left: 24px;
+}
+
+.feature-list li,
+.steps-list li {
+    margin-bottom: 14px;
+    padding-left: 5px;
+}
+
+.feature-list li::marker,
+.steps-list li::marker {
+    color: var(--accent-light);
+}
+
+.steps-panel {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+/* Video area */
+.video-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.video-grid video {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #000000;
+    aspect-ratio: 16 / 9;
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: #0c1421;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-block: 26px;
+}
+
+.footer-inner p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.footer-inner a {
+    font-weight: bold;
+}
+
+/* ========================================
+   Styles for laptops, desktops, about and contact pages
+   ======================================== */
+
+/* Introduction at the top of each subpage */
+.page-banner {
+    padding: 55px 0;
+    background: linear-gradient(135deg, #0a1527, #080d16);
+    border-bottom: 1px solid #30435c;
+    text-align: center;
+}
+
+.page-banner h1 {
+    margin-bottom: 16px;
+}
+
+.page-banner p:last-child {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #becbdc;
+}
+
+/* Product prices and specifications */
+.product-info p.price {
+    color: #6ddaff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.spec-list {
+    padding-left: 20px;
+    margin-bottom: 22px;
+    color: #f3f7ff;
+}
+
+.spec-list li {
+    margin-bottom: 8px;
+}
+
+.product-info .button {
+    display: block;
+    text-decoration: none;
+}
+
+.catalog-note {
+    margin: 20px 0 0;
+    color: #becbdc;
+}
+
+/* Comparison table; allow scrolling on small screens */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #30435c;
+    border-radius: 8px;
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    background-color: #111b2b;
+    text-align: left;
+}
+
+.comparison-table caption {
+    padding: 14px;
+    background-color: #111b2b;
+    color: #f3f7ff;
+    font-weight: bold;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 14px;
+    border: 1px solid #30435c;
+}
+
+.comparison-table thead th {
+    background-color: #162338;
+    color: #6ddaff;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+    background-color: #162338;
+}
+
+/* Contact form */
+.contact-details a {
+    overflow-wrap: break-word;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 12px;
+    border: 1px solid #6c819c;
+    border-radius: 6px;
+    background-color: #080d16;
+    color: #f3f7ff;
+    font: inherit;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus,
+.contact-form button:focus,
+.table-wrap:focus {
+    outline: 2px solid #6ddaff;
+    outline-offset: 2px;
+}
+
+.form-note {
+    color: #becbdc;
+    font-size: 0.9rem;
+}
